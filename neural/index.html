@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mohammadhossein Eshtiyaghi | Neural</title>
+<meta name="description" content="Portfolio of Mohammadhossein Eshtiyaghi, Computer Engineering student interested in artificial intelligence, algorithms and web development.">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#eef1f7;--ink:#101828;--vio:#6c4cff;--amb:#ffb020;--mut:#566074}
+*{box-sizing:border-box;margin:0}
+body{font-family:Sora,system-ui,sans-serif;background:var(--bg);color:var(--ink);overflow:hidden;height:100vh}
+#gl{position:fixed;inset:0}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--amb);outline-offset:3px}
+header{position:fixed;top:0;inset-inline:0;z-index:5;display:flex;justify-content:space-between;align-items:center;padding:20px 5vw;flex-wrap:wrap;gap:10px}
+.brand{font-weight:700;text-decoration:none}
+nav{display:flex;gap:4px;background:#ffffffcc;border-radius:40px;padding:5px;backdrop-filter:blur(8px);box-shadow:0 4px 24px #101e4614}
+nav a{text-decoration:none;padding:8px 18px;border-radius:30px;color:var(--mut);font-size:15px;transition:background .25s,color .25s}
+nav a:hover{color:var(--ink)}
+nav a[aria-current=page]{background:var(--ink);color:#fff}
+.pg{position:fixed;inset:0;display:flex;flex-direction:column;justify-content:center;padding:100px 5vw 40px;max-width:640px;visibility:hidden;z-index:2;overflow-y:auto}
+.pg.on{visibility:visible}
+h1{font-size:clamp(38px,6.4vw,76px);line-height:1.06;font-weight:700;letter-spacing:-2px}
+h2{font-size:clamp(30px,4.4vw,52px);font-weight:700;letter-spacing:-1.5px;margin-bottom:12px}
+h3{font-size:21px;margin-bottom:6px}
+.pg p{color:var(--mut);line-height:1.8;font-size:17px;margin:16px 0;max-width:50ch}
+.btns{display:flex;gap:12px;flex-wrap:wrap}
+.btn{padding:14px 28px;border-radius:40px;text-decoration:none;font-weight:500;background:#fff;box-shadow:0 4px 20px #101e4618;transition:transform .25s,background .25s,color .25s}
+.btn.main{background:var(--vio);color:#fff}
+.btn:hover{transform:translateY(-3px)}
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+.chips span{background:#fff;border-radius:30px;padding:9px 18px;box-shadow:0 3px 14px #101e4612;transition:background .25s,color .25s}
+.chips span:hover{background:var(--vio);color:#fff}
+.card{display:block;text-decoration:none;background:#ffffffe6;border-radius:22px;padding:22px 24px;margin-bottom:14px;box-shadow:0 6px 28px #101e4614;transition:transform .3s,box-shadow .3s}
+.card:hover{transform:translateY(-5px);box-shadow:0 14px 36px #6c4cff30}
+.card p{margin:0;font-size:15px}.card small{color:var(--vio);font-weight:500;display:block;margin-top:10px}
+.links a{display:block;font-size:clamp(22px,3.4vw,34px);font-weight:700;text-decoration:none;padding:8px 0;transition:color .25s}
+.links a:hover{color:var(--vio)}
+#wipe{position:fixed;inset:0;background:var(--vio);z-index:9;transform:scaleX(0);pointer-events:none}
+@media(max-width:800px){.pg{max-width:none}}
+</style>
+</head>
+<body>
+<canvas id="gl" aria-hidden="true"></canvas>
+<div id="wipe"></div>
+<header>
+<a class="brand" href="#home">M. Eshtiyaghi</a>
+<nav aria-label="Main"><a href="#home">Home</a><a href="#about">About</a><a href="#projects">Projects</a><a href="#contact">Contact</a></nav>
+</header>
+<main>
+<section class="pg" id="home">
+<h1>Mohammadhossein Eshtiyaghi</h1>
+<p>Computer Engineering student interested in artificial intelligence, algorithms and the web. I write Python and build websites.</p>
+<div class="btns"><a class="btn main" href="#projects">See projects</a><a class="btn" href="#contact">Contact me</a></div>
+</section>
+<section class="pg" id="about">
+<h2>About</h2>
+<p>I am a Computer Engineering student from Iran. I enjoy mathematics and algorithms, and I am working toward a career in artificial intelligence and software development, with a strong interest in cybersecurity.</p>
+<div class="chips"><span>Python</span><span>HTML</span><span>CSS</span><span>JavaScript</span><span>WordPress</span><span>Ethical hacking (CEH)</span></div>
+</section>
+<section class="pg" id="projects">
+<h2>Projects</h2>
+<a class="card" href="https://github.com/hosseinUE/GameOptimizer" target="_blank" rel="noopener"><h3>GameOptimizer</h3><p>A tool that optimizes Windows 10 and 11 for gaming. Documentation in English and Persian.</p><small>View on GitHub</small></a>
+<a class="card" href="https://github.com/hosseinUE/interactive-3d-portfolios" target="_blank" rel="noopener"><h3>Interactive 3D portfolios</h3><p>Three portfolio sites built with Three.js and GSAP, including this one.</p><small>View on GitHub</small></a>
+</section>
+<section class="pg" id="contact">
+<h2>Contact</h2>
+<p>I am open to internships, junior roles and study opportunities. The fastest way to reach me is through GitHub.</p>
+<div class="links"><a href="https://github.com/hosseinUE" target="_blank" rel="noopener">github.com/hosseinUE</a></div>
+</section>
+</main>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script>
+const rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const R=new THREE.WebGLRenderer({canvas:document.getElementById('gl'),antialias:true});R.setPixelRatio(Math.min(devicePixelRatio,2));R.setClearColor(0xeef1f7);
+const S=new THREE.Scene(),C=new THREE.PerspectiveCamera(45,1,.1,100);C.position.set(0,0,14);
+const sizes=[4,6,6,4,3],L=[],N=[];
+const geo=new THREE.SphereGeometry(.2,20,20);
+sizes.forEach((n,li)=>{const row=[];for(let i=0;i<n;i++){const m=new THREE.Mesh(geo,new THREE.MeshBasicMaterial({color:0x6c4cff}));m.position.set((li-2)*3,(i-(n-1)/2)*1.25,(Math.random()-.5)*1.6);m.userData.ph=li*.9+i*.4;S.add(m);row.push(m);N.push(m)}L.push(row)});
+const E=[],lp=[];for(let l=0;l<4;l++)L[l].forEach(a=>L[l+1].forEach(b=>{E.push([a,b]);lp.push(a.position.x,a.position.y,a.position.z,b.position.x,b.position.y,b.position.z)}));
+const lg=new THREE.BufferGeometry();lg.setAttribute('position',new THREE.Float32BufferAttribute(lp,3));
+S.add(new THREE.LineSegments(lg,new THREE.LineBasicMaterial({color:0x6c4cff,transparent:true,opacity:.2})));
+const pk=[];for(let i=0;i<46;i++){const p=new THREE.Mesh(new THREE.SphereGeometry(.07,8,8),new THREE.MeshBasicMaterial({color:0xffb020}));S.add(p);pk.push({p,e:E[Math.random()*E.length|0],t:Math.random(),s:.004+Math.random()*.006})}
+const views={home:{p:[0,0,15],r:0},about:{p:[-6,4,10],r:.2},projects:{p:[7,-3,10],r:-.2},contact:{p:[0,0,8],r:0}};
+const pages=Object.keys(views),links=[...document.querySelectorAll('nav a')],tgt=new THREE.Vector3(),sh=()=>innerWidth>800?-3:0;
+let first=true;
+function swap(id){document.querySelectorAll('.pg').forEach(e=>e.classList.toggle('on',e.id===id));
+links.forEach(a=>a.getAttribute('href')==='#'+id?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+document.title=(id==='home'?'':id[0].toUpperCase()+id.slice(1)+' | ')+'Mohammadhossein Eshtiyaghi'}
+function enter(id){gsap.fromTo('#'+id+' > *',{y:rm?0:30,autoAlpha:0},{y:0,autoAlpha:1,stagger:rm?0:.09,duration:rm?0:.7,ease:'power3.out'})}
+function show(){const h=location.hash.slice(1),id=pages.includes(h)?h:'home',v=views[id],d=rm?0:1.6;
+gsap.to(C.position,{x:v.p[0],y:v.p[1],z:v.p[2],duration:d,ease:'power3.inOut'});gsap.to(tgt,{x:sh(),duration:d});
+if(first||rm){first=false;swap(id);enter(id);return}
+gsap.timeline().set('#wipe',{transformOrigin:'left'}).to('#wipe',{scaleX:1,duration:.4,ease:'power3.in'}).add(()=>swap(id)).set('#wipe',{transformOrigin:'right'}).to('#wipe',{scaleX:0,duration:.5,ease:'power3.out'}).add(()=>enter(id),'-=.25')}
+addEventListener('hashchange',show);
+let mx=0,my=0;addEventListener('pointermove',e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5});
+function rs(){R.setSize(innerWidth,innerHeight);C.aspect=innerWidth/innerHeight;C.updateProjectionMatrix();tgt.x=sh()}rs();addEventListener('resize',rs);
+show();const clk=new THREE.Clock();
+(function loop(){requestAnimationFrame(loop);const t=clk.getElapsedTime(),k=rm?.1:1;
+N.forEach(n=>n.scale.setScalar(1+Math.sin(t*2*k+n.userData.ph)*.25));
+pk.forEach(o=>{o.t+=o.s*k;if(o.t>1){o.t=0;o.e=E[Math.random()*E.length|0]}o.p.position.lerpVectors(o.e[0].position,o.e[1].position,o.t)});
+C.lookAt(tgt.x+mx*.8,tgt.y-my*.5,0);R.render(S,C)})();
+</script>
+</body>
+</html>
