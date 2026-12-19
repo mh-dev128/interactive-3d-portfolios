@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mohammadhossein Eshtiyaghi | Orbit</title>
+<meta name="description" content="Portfolio of Mohammadhossein Eshtiyaghi, Computer Engineering student working in Python, web development and ethical hacking.">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0b1220;--ink:#e9eefb;--blue:#5b8cff;--mint:#7ef0c9;--mut:#93a0bd}
+*{box-sizing:border-box;margin:0}
+body{font-family:'Space Grotesk',system-ui,sans-serif;background:var(--bg);color:var(--ink);overflow:hidden;height:100vh}
+#gl{position:fixed;inset:0}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--mint);outline-offset:4px}
+header{position:fixed;top:0;inset-inline:0;z-index:5;display:flex;justify-content:space-between;align-items:center;padding:22px 6vw;flex-wrap:wrap;gap:10px}
+.brand{font-weight:700;text-decoration:none;letter-spacing:.2px}
+nav{display:flex;gap:6px}
+nav a{text-decoration:none;padding:8px 16px;border-radius:30px;color:var(--mut);transition:color .25s,background .25s}
+nav a:hover{color:var(--ink)}
+nav a[aria-current=page]{background:#ffffff14;color:var(--ink)}
+.pg{position:fixed;inset:0;display:flex;flex-direction:column;justify-content:center;padding:90px 6vw 40px;max-width:640px;visibility:hidden;z-index:2;overflow-y:auto}
+.pg.on{visibility:visible}
+h1{font-size:clamp(40px,7vw,86px);line-height:1.02;font-weight:700;letter-spacing:-2px}
+h2{font-size:clamp(30px,4.4vw,52px);font-weight:700;letter-spacing:-1px;margin-bottom:18px}
+.pg p{color:var(--mut);line-height:1.75;font-size:18px;margin:18px 0;max-width:52ch}
+.btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:12px}
+.btn{padding:13px 28px;border-radius:40px;text-decoration:none;font-weight:500;border:1px solid #ffffff33;transition:transform .25s,background .25s,border-color .25s}
+.btn.main{background:var(--blue);border-color:var(--blue);color:#fff}
+.btn:hover{transform:translateY(-3px);border-color:var(--mint)}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:8px}
+.chips span{border:1px solid #ffffff26;border-radius:30px;padding:8px 16px}
+.card{display:block;text-decoration:none;border:1px solid #ffffff22;border-radius:18px;padding:22px 24px;margin-bottom:14px;background:#ffffff08;backdrop-filter:blur(8px);transition:transform .3s,border-color .3s}
+.card:hover{transform:translateX(8px);border-color:var(--blue)}
+.card h3{font-size:22px;margin-bottom:6px}.card p{margin:0;font-size:16px}
+.card small{color:var(--mint);display:block;margin-top:10px}
+.links a{display:block;font-size:clamp(24px,3.6vw,40px);font-weight:700;text-decoration:none;padding:6px 0;border-bottom:1px solid #ffffff1f;transition:color .25s,padding .25s}
+.links a:hover{color:var(--mint);padding-inline-start:12px}
+@media(max-width:800px){.pg{max-width:none}}
+</style>
+</head>
+<body>
+<canvas id="gl" aria-hidden="true"></canvas>
+<header>
+<a class="brand" href="#home">M. Eshtiyaghi</a>
+<nav aria-label="Main"><a href="#home">Home</a><a href="#about">About</a><a href="#projects">Projects</a><a href="#contact">Contact</a></nav>
+</header>
+<main>
+<section class="pg" id="home">
+<h1>Mohammadhossein Eshtiyaghi</h1>
+<p>Computer Engineering student who builds secure, fast web projects and studies how systems get broken so they can be defended.</p>
+<div class="btns"><a class="btn main" href="#projects">See my work</a><a class="btn" href="#contact">Get in touch</a></div>
+</section>
+<section class="pg" id="about">
+<h2>About</h2>
+<p>I am a Computer Engineering student from Iran. I write Python, build websites, and work on ethical hacking. I am also drawn to artificial intelligence, mathematics and algorithms.</p>
+<h2 style="font-size:28px;margin-top:10px">Skills</h2>
+<div class="chips"><span>Python</span><span>HTML</span><span>CSS</span><span>JavaScript</span><span>WordPress</span><span>Ethical hacking (CEH)</span></div>
+</section>
+<section class="pg" id="projects">
+<h2>Projects</h2>
+<a class="card" href="https://github.com/hosseinUE/GameOptimizer" target="_blank" rel="noopener"><h3>GameOptimizer</h3><p>An optimization tool for gaming on Windows 10 and 11, with documentation in English and Persian.</p><small>View on GitHub</small></a>
+<a class="card" href="https://github.com/hosseinUE/interactive-3d-portfolios" target="_blank" rel="noopener"><h3>Interactive 3D portfolios</h3><p>Three portfolio sites built with Three.js and GSAP, including this one.</p><small>View on GitHub</small></a>
+</section>
+<section class="pg" id="contact">
+<h2>Contact</h2>
+<p>I am open to internships, junior roles and study opportunities. The fastest way to reach me is through GitHub.</p>
+<div class="links"><a href="https://github.com/hosseinUE" target="_blank" rel="noopener">github.com/hosseinUE</a></div>
+</section>
+</main>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script>
+const rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const R=new THREE.WebGLRenderer({canvas:document.getElementById('gl'),antialias:true});R.setPixelRatio(Math.min(devicePixelRatio,2));R.setClearColor(0x0b1220);
+const S=new THREE.Scene(),C=new THREE.PerspectiveCamera(45,1,.1,100);C.position.set(0,0,11);
+S.add(new THREE.AmbientLight(0xffffff,.45));
+const L1=new THREE.PointLight(0x5b8cff,2.4,40);L1.position.set(5,4,6);S.add(L1);
+const L2=new THREE.PointLight(0x7ef0c9,1.6,40);L2.position.set(-6,-3,4);S.add(L2);
+const core=new THREE.Mesh(new THREE.IcosahedronGeometry(1.6,1),new THREE.MeshStandardMaterial({color:0x2a3f8f,metalness:.6,roughness:.3,flatShading:true}));S.add(core);
+const wire=new THREE.Mesh(new THREE.IcosahedronGeometry(1.95,1),new THREE.MeshBasicMaterial({color:0x7ef0c9,wireframe:true,transparent:true,opacity:.35}));S.add(wire);
+function label(t){const c=document.createElement('canvas');c.width=512;c.height=128;const x=c.getContext('2d');x.font='600 52px Space Grotesk,sans-serif';x.fillStyle='#e9eefb';x.textAlign='center';x.fillText(t,256,80);const s=new THREE.Sprite(new THREE.SpriteMaterial({map:new THREE.CanvasTexture(c),transparent:true}));s.scale.set(2.4,.6,1);s.position.y=.6;return s}
+const skills=['Python','HTML','CSS','JavaScript','WordPress','Ethical hacking'];
+const orbs=skills.map((t,i)=>{const g=new THREE.Group(),o=new THREE.Group();const m=new THREE.Mesh(new THREE.SphereGeometry(.26,24,24),new THREE.MeshStandardMaterial({color:i%2?0x7ef0c9:0x5b8cff,roughness:.35,metalness:.3}));m.position.x=3.4+i*.35;m.add(label(t));o.add(m);o.rotation.x=(i-2.5)*.28;o.rotation.z=i*.5;o.userData={a:i*1.05,s:.0025+i*.0004};g.add(o);S.add(g);return o});
+const ring=new THREE.Mesh(new THREE.TorusGeometry(3.4,.01,8,160),new THREE.MeshBasicMaterial({color:0xffffff,transparent:true,opacity:.18}));ring.rotation.x=Math.PI/2.4;S.add(ring);
+const pa=[];for(let i=0;i<900;i++)pa.push((Math.random()-.5)*60,(Math.random()-.5)*40,(Math.random()-.5)*40);
+const pg=new THREE.BufferGeometry();pg.setAttribute('position',new THREE.Float32BufferAttribute(pa,3));
+const stars=new THREE.Points(pg,new THREE.PointsMaterial({color:0xbfd0ff,size:.06,transparent:true,opacity:.8}));S.add(stars);
+const tgt=new THREE.Vector3(),views={home:[0,0,11],about:[8,2,7],projects:[-8,-1.5,7],contact:[0,7,9]};
+const pages=Object.keys(views),links=[...document.querySelectorAll('nav a')];
+function shift(){return innerWidth>800?-2.6:0}
+function show(){const h=location.hash.slice(1),id=pages.includes(h)?h:'home';
+document.querySelectorAll('.pg').forEach(e=>e.classList.toggle('on',e.id===id));
+links.forEach(a=>a.getAttribute('href')==='#'+id?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+document.title=(id==='home'?'':id[0].toUpperCase()+id.slice(1)+' | ')+'Mohammadhossein Eshtiyaghi';
+const d=rm?0:1.8,v=views[id];gsap.to(C.position,{x:v[0],y:v[1],z:v[2],duration:d,ease:'power3.inOut'});gsap.to(tgt,{x:shift(),duration:d});
+gsap.fromTo('#'+id+' > *',{y:rm?0:34,autoAlpha:0},{y:0,autoAlpha:1,stagger:rm?0:.09,duration:rm?0:.9,delay:rm?0:.5,ease:'power3.out'})}
+addEventListener('hashchange',show);
+let mx=0,my=0;addEventListener('pointermove',e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5});
+function rs(){R.setSize(innerWidth,innerHeight);C.aspect=innerWidth/innerHeight;C.updateProjectionMatrix();tgt.x=shift()}rs();addEventListener('resize',rs);
+show();const clk=new THREE.Clock();
+(function loop(){requestAnimationFrame(loop);const t=clk.getElapsedTime(),k=rm?.2:1;
+core.rotation.y=t*.2*k;core.rotation.x=t*.1*k;wire.rotation.y=-t*.12*k;wire.rotation.z=t*.07*k;
+orbs.forEach(o=>{o.userData.a+=o.userData.s*k;o.children[0].position.set(Math.cos(o.userData.a)*(3.4+orbs.indexOf(o)*.35),0,Math.sin(o.userData.a)*(3.4+orbs.indexOf(o)*.35))});
+L1.position.x=5+mx*6;L1.position.y=4-my*6;stars.rotation.y=t*.01*k;
+C.position.x+=0;C.lookAt(tgt.x+mx*.6,tgt.y-my*.4,tgt.z);R.render(S,C)})();
+</script>
+</body>
+</html>
